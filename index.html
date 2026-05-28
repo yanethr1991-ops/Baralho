@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baralho Verbos Sem Trauma — Maestra de Español</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ═══════════════ SIDEBAR ═══════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-inner">
+
+      <div class="sb-logo">
+        <div class="logo-flag">
+          <div class="flag-s s-blue"></div>
+          <div class="flag-s s-red"></div>
+          <div class="flag-s s-blue"></div>
+        </div>
+        <div class="logo-info">
+          <span class="logo-name">Maestra de Español</span>
+          <span class="logo-method">Método Ruta Maestra ★</span>
+        </div>
+      </div>
+
+      <div class="sb-xp-block">
+        <div class="sb-xp-row">
+          <span class="sb-xp-icon">⚡</span>
+          <span class="sb-xp-label">XP Total</span>
+          <strong class="sb-xp-val" id="sb-xp-val">0 XP</strong>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="sb-xp-fill"></div></div>
+        <div class="sb-level" id="sb-level">🌱 Explorador</div>
+      </div>
+
+      <div class="sb-streak-block">
+        <span class="streak-flame">🔥</span>
+        <div class="streak-info">
+          <span class="streak-num" id="sb-streak">0</span>
+          <span class="streak-lbl">dias seguidos</span>
+        </div>
+        <span class="streak-badge" id="streak-badge">Novo</span>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-nav-label">NAVEGAR</div>
+        <button class="sbn active" data-sec="home"><span>🏠</span><span>Início</span></button>
+        <button class="sbn" data-sec="map"><span>🗺️</span><span>Mapa de Aprendizagem</span></button>
+        <button class="sbn" data-sec="cards"><span>🃏</span><span>Baralho</span></button>
+        <button class="sbn" data-sec="quiz"><span>⚔️</span><span>Quizzes</span></button>
+        <button class="sbn" data-sec="conquistas"><span>🏆</span><span>Conquistas</span></button>
+      </nav>
+
+      <div class="sb-nav-label" style="margin-top:8px">MÓDULOS</div>
+      <div class="sb-mod-list" id="sb-mod-list"><!-- via JS --></div>
+
+    </div>
+  </aside>
+
+  <!-- ═══════════════ MOBILE BAR ═══════════════ -->
+  <div class="mob-bar">
+    <button class="mob-menu-btn" onclick="toggleSidebar()">☰</button>
+    <span class="mob-title">Baralho Verbos Sem Trauma</span>
+    <span class="mob-xp">⚡ <span id="mob-xp">0</span></span>
+  </div>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <main class="main" id="main">
+
+    <!-- ── HOME ── -->
+    <section class="sec active" id="sec-home">
+
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-eyebrow">
+            <div class="eyebrow-flag">
+              <span class="ef" style="background:var(--blue)"></span>
+              <span class="ef" style="background:var(--red)"></span>
+              <span class="ef" style="background:var(--blue)"></span>
+            </div>
+            <span>Maestra de Español · Método Ruta Maestra</span>
+            <span style="color:var(--red)">★</span>
+          </div>
+          <h1 class="hero-title">BARALHO VERBOS<br><span class="title-red">SEM TRAUMA</span></h1>
+          <p class="hero-sub">91 cartas · 13 verbos · 7 tempos cada — do A1 ao C1 com contexto, emoção e jogo.</p>
+          <div class="hero-pills">
+            <span class="h-pill">🎯 91 Cartas</span>
+            <span class="h-pill">⚡ Gamificado</span>
+            <span class="h-pill">🗣️ Uso real</span>
+            <span class="h-pill">❤️ Ruta Maestra</span>
+            <span class="h-pill">🏆 A1 → C1</span>
+          </div>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="navTo('map')">Começar Agora →</button>
+            <button class="btn-outline" onclick="scrollToMods()">Ver Módulos ↓</button>
+          </div>
+        </div>
+        <div class="hero-right" aria-hidden="true">
+          <div class="preview-stack">
+            <div class="pcard pc-back">
+              <div class="pc-stripe" style="background:#b91c1c"></div>
+              <div class="pc-tag" style="color:#b91c1c">⏮ Passado</div>
+              <div class="pc-emoji">📜</div>
+              <div class="pc-verb">SER</div>
+              <div class="pc-tense" style="color:#b91c1c">Passado</div>
+              <div class="pc-xp">+30 XP</div>
+            </div>
+            <div class="pcard pc-main">
+              <div class="pc-stripe" style="background:#147855"></div>
+              <div class="pc-tag" style="color:#147855">▶ Presente</div>
+              <div class="pc-emoji">💬</div>
+              <div class="pc-verb">HABLAR</div>
+              <div class="pc-tense" style="color:#147855">Presente</div>
+              <div class="pc-tagline">O que você faz AGORA</div>
+              <div class="pc-xp">+20 XP</div>
+            </div>
+            <div class="pcard pc-front">
+              <div class="pc-stripe" style="background:#1565c0"></div>
+              <div class="pc-tag" style="color:#1565c0">🔮 Futuro</div>
+              <div class="pc-emoji">🌅</div>
+              <div class="pc-verb">TENER</div>
+              <div class="pc-tense" style="color:#1565c0">Futuro</div>
+              <div class="pc-xp">+40 XP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-stats">
+        <div class="hstat"><div class="hstat-n">13</div><div class="hstat-l">Verbos</div></div>
+        <div class="hstat"><div class="hstat-n">7</div><div class="hstat-l">Tempos</div></div>
+        <div class="hstat"><div class="hstat-n">91</div><div class="hstat-l">Cartas</div></div>
+        <div class="hstat"><div class="hstat-n">12</div><div class="hstat-l">Módulos</div></div>
+        <div class="hstat"><div class="hstat-n">4940</div><div class="hstat-l">XP Total</div></div>
+      </div>
+
+      <div id="home-mods-anchor">
+        <div class="sec-head">
+          <h2 class="sec-title">🗺️ Mapa de Aprendizagem</h2>
+          <p class="sec-sub">10 módulos progressivos — do presente ao complexo</p>
+        </div>
+        <div class="mods-grid" id="home-mods-grid"><!-- via JS --></div>
+      </div>
+
+      <div class="how-section">
+        <div class="sec-head">
+          <h2 class="sec-title">🎮 Como Jogar</h2>
+          <p class="sec-sub">Em 4 passos simples</p>
+        </div>
+        <div class="how-grid">
+          <div class="how-step"><span class="how-n">1</span><span class="how-t">Escolha um verbo e leia a frente da carta</span></div>
+          <div class="how-step"><span class="how-n">2</span><span class="how-t">Clique ou pressione Espaço para revelar</span></div>
+          <div class="how-step"><span class="how-n">3</span><span class="how-t">Complete o mini-desafio e a missão prática</span></div>
+          <div class="how-step"><span class="how-n">4</span><span class="how-t">Acumule XP e desbloqueie novos módulos</span></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── MAP ── -->
+    <section class="sec" id="sec-map">
+      <div class="sec-head">
+        <h2 class="sec-title">🗺️ Mapa de Aprendizagem</h2>
+        <p class="sec-sub">Sua trilha completa do A1 ao C1 — clique para começar</p>
+      </div>
+      <div class="mods-grid mods-grid--map" id="map-mods-grid"><!-- via JS --></div>
+      <div class="tense-legend">
+        <h3 class="legend-title">🎨 Sistema de Cores por Tempo Verbal</h3>
+        <div class="legend-row">
+          <div class="leg-item"><span class="leg-dot" style="background:#002a8f"></span>Infinitivo</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#147855"></span>Presente</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#b91c1c"></span>Passado</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#1565c0"></span>Futuro</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#c2410c"></span>Subjuntivo</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#78350f"></span>Condicional</div>
+          <div class="leg-item"><span class="leg-dot" style="background:#6b21a8"></span>Imperativo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CARDS ── -->
+    <section class="sec" id="sec-cards">
+      <div class="deck-pg-header">
+        <div class="deck-pg-info">
+          <div class="deck-pg-title" id="deck-page-title">🗣️ HABLAR</div>
+          <div class="deck-pg-group" id="deck-page-group">🔤 Verbos Base</div>
+        </div>
+        <div class="deck-dots" id="deck-page-dots"></div>
+      </div>
+      <div id="tense-banner" style="display:none"></div>
+      <div class="verb-selector" id="verb-selector"></div>
+      <div class="card-scene">
+        <div class="card-inner" id="card-inner" onclick="flipCard()">
+          <div class="card-face card-front" id="card-front"></div>
+          <div class="card-face card-back" id="card-back"></div>
+        </div>
+      </div>
+      <div class="card-nav">
+        <button class="cnav-btn" id="btn-prev" onclick="prevCard()" disabled>←</button>
+        <button class="cflip-btn" id="btn-flip" onclick="flipCard()">↩ Virar</button>
+        <span class="card-count" id="card-count">1 / 7</span>
+        <button class="cnav-btn" id="btn-next" onclick="nextCard()">→</button>
+      </div>
+    </section>
+
+    <!-- ── CONQUISTAS ── -->
+    <section class="sec" id="sec-conquistas">
+      <div class="sec-head">
+        <h2 class="sec-title">🏆 Conquistas</h2>
+        <p class="sec-sub">Desbloqueie emblemas estudando verbos, completando quizzes e mantendo sua sequência</p>
+      </div>
+      <div id="badges-grid"></div>
+    </section>
+
+    <!-- ── QUIZ ── -->
+    <section class="sec" id="sec-quiz">
+
+      <!-- Quiz Home: seletor de modo -->
+      <div id="quiz-home">
+        <div class="sec-head">
+          <h2 class="sec-title">⚔️ Arena de Quiz</h2>
+          <p class="sec-sub">10 perguntas por rodada · XP em jogo · 4 modos de desafio</p>
+        </div>
+        <div class="quiz-stats-bar" id="quiz-stats-bar"></div>
+        <div class="quiz-modes" id="quiz-modes"></div>
+      </div>
+
+      <!-- Quiz Arena: pergunta ativa -->
+      <div id="quiz-arena" style="display:none">
+        <div class="qz-header">
+          <button class="qz-exit-btn" onclick="exitQuiz()">← Sair</button>
+          <div class="qz-progress">
+            <div class="qz-prog-bar"><div class="qz-prog-fill" id="qz-prog-fill"></div></div>
+            <span class="qz-prog-txt" id="qz-prog-txt">1 / 10</span>
+          </div>
+          <div class="qz-session-xp" id="qz-session-xp">+0 XP</div>
+        </div>
+        <div class="qz-body" id="qz-body"></div>
+      </div>
+
+      <!-- Quiz Results -->
+      <div id="quiz-results" style="display:none">
+        <div id="qz-results-content"></div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<div class="sb-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+<script src="script.js"></script>
+</body>
+</html>
